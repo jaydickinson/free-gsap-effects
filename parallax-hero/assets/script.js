@@ -10,6 +10,80 @@
  * @techniques parallax, scrub, pinning
  */
 
+/* Keep the visitor's place when the reduced-motion setting changes while the
+   page is open. gsap.matchMedia rebuilds every ScrollTrigger on that change,
+   pins come and go, the page height changes and the page lands at the top.
+   This records the position first (it is registered before gsap.matchMedia
+   runs) and puts it back once the rebuild has refreshed: in proportion to the
+   new page height, or exactly where it was if the setting is switched back
+   before the visitor scrolls. Self-contained: delete this block if you do
+   not need it. */
+(function keepScrollOnMotionChange() {
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!mq || !mq.addEventListener) return;
+    var lastY = window.scrollY;
+    var prevY = lastY;
+    var lastAt = 0;
+    var settleUntil = 0;
+    var previous = null;
+    var maxScroll = function () {
+        return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    var lastMax = maxScroll();
+    var watching = false;
+    var watchRefresh = function () {
+        if (watching || typeof ScrollTrigger === 'undefined') return;
+        watching = true;
+        ScrollTrigger.addEventListener('refresh', function () {
+            if (performance.now() > settleUntil) lastMax = maxScroll();
+        });
+    };
+    window.addEventListener('scroll', function () {
+        prevY = lastY;
+        lastY = window.scrollY;
+        lastAt = performance.now();
+        watchRefresh();
+    }, { passive: true });
+    /* Only the visitor's own input forgets the old place: snapping and other
+       scripted scrolls do not count. */
+    var forget = function () { if (performance.now() > settleUntil) previous = null; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+        window.addEventListener(type, forget, { passive: true });
+    });
+    window.addEventListener('load', function () { lastMax = maxScroll(); watchRefresh(); });
+    mq.addEventListener('change', function () {
+        /* A stylesheet change can collapse the page and clamp the scroll in
+           the same frame, before this runs: use the position before that. */
+        var y = performance.now() - lastAt < 60 && lastY < prevY ? prevY : lastY;
+        var back = previous;
+        previous = { y: y, reduced: !mq.matches };
+        var share = Math.min(1, y / lastMax);
+        settleUntil = performance.now() + 700;
+        var restore = function () {
+            var target = back && back.reduced === mq.matches
+                ? back.y
+                : Math.round(share * maxScroll());
+            target = Math.max(0, Math.min(target, maxScroll()));
+            window.scrollTo(0, target);
+            lastY = target;
+            var lenis = window.lenis;
+            if (lenis && lenis.scrollTo) {
+                if (lenis.resize) lenis.resize();
+                lenis.scrollTo(target, { immediate: true, force: true });
+            }
+        };
+        var hasST = typeof ScrollTrigger !== 'undefined';
+        if (hasST) ScrollTrigger.addEventListener('refresh', restore);
+        requestAnimationFrame(function () { requestAnimationFrame(restore); });
+        setTimeout(restore, 150);
+        setTimeout(function () {
+            if (hasST) ScrollTrigger.removeEventListener('refresh', restore);
+            restore();
+            lastMax = maxScroll();
+        }, 600);
+    });
+})();
+
 gsap.registerPlugin(ScrollTrigger);
 
 (function onReady(init) {
