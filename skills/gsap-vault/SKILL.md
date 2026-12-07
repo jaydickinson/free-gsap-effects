@@ -13,7 +13,7 @@ description: >-
 
 # GSAP Vault
 
-A library of 187 GSAP effects, 118 complete website templates and
+A library of 191 GSAP effects, 122 complete website templates and
 58 UI components, all plain HTML, CSS and JavaScript on the same folder
 contract. 29 are free and MIT licensed in https://github.com/jaydickinson/free-gsap-effects.
 The rest are sold at https://gsapvault.com; the buyer downloads a zip with the same contract.
