@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bethan Farr, front-end developer in Cardiff</title>
+    <meta name="description" content="Bethan Farr is a front-end developer in Cardiff. Four projects, each shown from first sketch to finished version." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bethan Farr, front-end developer in Cardiff" />
+    <meta property="og:description" content="Bethan Farr is a front-end developer in Cardiff. Four projects, each shown from first sketch to finished version." />
+    <meta name="theme-color" content="#f0f2f6" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/special-gothic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css" />
+    <!-- Runs before first paint. .has-js comes off again if script.js never
+         arrives, which leaves a plain, readable page. .is-settled is for
+         arriving from another page of this site, or with Back: the page is
+         then shown as it should be, with no opening animation. -->
+    <script data-cfasync="false">(function(d,w){d.classList.add('has-js');var f=function(u){return u.split(/[?#]/)[0].replace(/[^/]*$/,'')},n=w.performance&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward')||(document.referrer&&f(document.referrer)===f(location.href)))d.classList.add('is-settled');if(document.fonts)document.fonts.forEach(function(x){x.load().catch(function(){})});setTimeout(function(){if(!d.classList.contains('js-ready'))d.classList.remove('has-js')},4000)})(document.documentElement,window)</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bethan Farr","jobTitle":"Front-end developer","email":"hello@bethanfarr.example","sameAs":["https://github.com/example","https://www.linkedin.com/in/example"]}</script>
+    <!-- blocking="render" keeps the last page on screen until the line on this
+         one has been measured. GSAP comes after it, so a slow CDN never holds
+         the page up. -->
+    <script defer blocking="render" src="assets/script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  </head>
+  <body class="is-home">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Written by tools/build.mjs: the words come from content.json and the
+         markup from tools/markup.html. Change it there and run the script, or
+         ignore the script and edit this page by hand. -->
+    <div class="page" data-graph>
+      <header class="top" data-top>
+        <a class="top__name" href="#top">Bethan Farr</a>
+        <nav aria-label="Main">
+          <a href="#work" aria-current="page">Work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <main id="content">
+        <section class="hero" data-hero>
+          <div class="hero__type">
+            <h1 class="name" data-stem-from style="--chars:6"><span>Bethan</span> <span>Farr</span> </h1>
+            <p class="hero__intro" data-intro>I am a front-end developer in Cardiff. I build small, useful software and look after it once people start using it.</p>
+          </div>
+          <ul class="strips" id="work">
+            <li><a class="strip" href="#backshift" data-strip style="--c:#3b3bff;--on:#ffffff"><b>Backshift</b><span>Web app</span><span>2025</span></a></li>
+            <li><a class="strip" href="#allot" data-strip style="--c:#00b56f;--on:#111219"><b>Allot</b><span>Phone app</span><span>2025</span></a></li>
+            <li><a class="strip" href="#smallplot" data-strip style="--c:#ff5226;--on:#111219"><b>Smallplot</b><span>Open-source library</span><span>2024</span></a></li>
+            <li><a class="strip" href="#rialto" data-strip style="--c:#ff7ac6;--on:#111219"><b>Rialto</b><span>Website</span><span>2023</span></a></li>
+          </ul>
+        </section>
+        <section class="project" id="backshift" data-lane data-side="left" data-project style="--c:#3b3bff;--on:#ffffff;--n:3" aria-labelledby="backshift-title">
+          <h2 class="project__title" id="backshift-title">Backshift</h2>
+          <div class="project__text">
+            <p class="project__kind">Web app, 2025</p>
+            <p>A staff rota for cafés. The week fits on one page, and swapping a shift means dragging it to someone else. Eleven cafés in south Wales use it.</p>
+            <p class="project__stack">TypeScript, Svelte, Postgres</p>
+            <ul class="links">
+              <li><a href="https://example.com/backshift">Visit Backshift</a></li>
+              <li><a href="https://github.com/example/backshift">Source</a></li>
+            </ul>
+          </div>
+          <div class="screen" data-screen>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/backshift-1-small.webp" width="840" height="840" /><img src="assets/img/backshift-1.webp" alt="Pen sketch on squared paper of a weekly rota, with a red arrow moving one shift to another person." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/backshift-2-small.webp" width="840" height="840" /><img src="assets/img/backshift-2.webp" alt="Plain working version of the rota as a table, with one shift being dragged between two people." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version is-current"><source media="(max-width: 899px)" srcset="assets/img/backshift-3-small.webp" width="840" height="840" /><img src="assets/img/backshift-3.webp" alt="Finished Backshift rota with coloured shifts for five staff, one open shift, and totals for hours and wages." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+          </div>
+          <div class="run" data-run></div>
+          <ol class="commits" data-commits>
+            <li><a class="commit" href="assets/img/backshift-1.webp"><b>Sketch the week on one page</b><span><time datetime="2024-09-12">12 September 2024</time> <code>4e1b07c</code></span></a></li>
+            <li><a class="commit" href="assets/img/backshift-2.webp"><b>Shifts can be dragged</b><span><time datetime="2024-12-03">3 December 2024</time> <code>b83d5f2</code></span></a></li>
+            <li><a class="commit is-current" href="assets/img/backshift-3.webp"><b>Release 1.0</b><span><time datetime="2025-04-01">1 April 2025</time> <code>0c96ae1</code></span></a></li>
+          </ol>
+          <div class="turn" data-turn><p class="now" data-now aria-hidden="true"><b>Release 1.0</b><span><time datetime="2025-04-01">1 April 2025</time> <code>0c96ae1</code></span></p></div>
+        </section>
+        <section class="project" id="allot" data-lane data-side="right" data-project style="--c:#00b56f;--on:#111219;--n:3" aria-labelledby="allot-title">
+          <h2 class="project__title" id="allot-title">Allot</h2>
+          <div class="project__text">
+            <p class="project__kind">Phone app, 2025</p>
+            <p>A diary for my mum's allotment that other plot holders asked for. You draw your beds once, then it tells you what needs water.</p>
+            <p class="project__stack">React Native, SQLite, works offline</p>
+            <ul class="links">
+              <li><a href="https://example.com/allot">See Allot</a></li>
+            </ul>
+          </div>
+          <div class="screen" data-screen>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/allot-1-small.webp" width="840" height="840" /><img src="assets/img/allot-1.webp" alt="Grey wireframes of three phone screens: the plot, today's jobs and one bed." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/allot-2-small.webp" width="840" height="840" /><img src="assets/img/allot-2.webp" alt="Two phone screens with default system styling: a list of beds, and settings for bed 1." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version is-current"><source media="(max-width: 899px)" srcset="assets/img/allot-3-small.webp" width="840" height="840" /><img src="assets/img/allot-3.webp" alt="Finished Allot app on three phones: today's jobs, an illustrated plan of the plot, and a runner bean page." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+          </div>
+          <div class="run" data-run></div>
+          <ol class="commits" data-commits>
+            <li><a class="commit" href="assets/img/allot-1.webp"><b>Wireframe three screens</b><span><time datetime="2025-01-19">19 January 2025</time> <code>a17c3d9</code></span></a></li>
+            <li><a class="commit" href="assets/img/allot-2.webp"><b>Beds and reminders work</b><span><time datetime="2025-03-08">8 March 2025</time> <code>5f20be4</code></span></a></li>
+            <li><a class="commit is-current" href="assets/img/allot-3.webp"><b>Draw the plot from above</b><span><time datetime="2025-06-14">14 June 2025</time> <code>d9e4412</code></span></a></li>
+          </ol>
+          <div class="turn" data-turn><p class="now" data-now aria-hidden="true"><b>Draw the plot from above</b><span><time datetime="2025-06-14">14 June 2025</time> <code>d9e4412</code></span></p></div>
+        </section>
+        <section class="project" id="smallplot" data-lane data-side="left" data-project style="--c:#ff5226;--on:#111219;--n:3" aria-labelledby="smallplot-title">
+          <h2 class="project__title" id="smallplot-title">Smallplot</h2>
+          <div class="project__text">
+            <p class="project__kind">Open-source library, 2024</p>
+            <p>A JavaScript library that draws six kinds of chart as plain SVG. I wrote it because I only ever needed a line and some labels.</p>
+            <p class="project__stack">JavaScript, no dependencies, 4 KB</p>
+            <ul class="links">
+              <li><a href="https://example.com/smallplot">Read the docs</a></li>
+              <li><a href="https://github.com/example/smallplot">Source</a></li>
+            </ul>
+          </div>
+          <div class="screen" data-screen>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/smallplot-1-small.webp" width="840" height="840" /><img src="assets/img/smallplot-1.webp" alt="Unstyled test page with a single black line chart and a label reading NaN." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/smallplot-2-small.webp" width="840" height="840" /><img src="assets/img/smallplot-2.webp" alt="Simple documentation page for version 0.4 showing six small charts in blue and grey." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version is-current"><source media="(max-width: 899px)" srcset="assets/img/smallplot-3-small.webp" width="840" height="840" /><img src="assets/img/smallplot-3.webp" alt="Finished Smallplot site with the heading Charts in 4 KB of SVG beside a large orange tide chart." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+          </div>
+          <div class="run" data-run></div>
+          <ol class="commits" data-commits>
+            <li><a class="commit" href="assets/img/smallplot-1.webp"><b>Draw one line</b><span><time datetime="2023-11-02">2 November 2023</time> <code>71aa0f6</code></span></a></li>
+            <li><a class="commit" href="assets/img/smallplot-2.webp"><b>Add five more charts</b><span><time datetime="2024-02-21">21 February 2024</time> <code>c2087eb</code></span></a></li>
+            <li><a class="commit is-current" href="assets/img/smallplot-3.webp"><b>Release 1.0 with proper docs</b><span><time datetime="2024-07-30">30 July 2024</time> <code>e65b1d3</code></span></a></li>
+          </ol>
+          <div class="turn" data-turn><p class="now" data-now aria-hidden="true"><b>Release 1.0 with proper docs</b><span><time datetime="2024-07-30">30 July 2024</time> <code>e65b1d3</code></span></p></div>
+        </section>
+        <section class="project" id="rialto" data-lane data-side="right" data-project style="--c:#ff7ac6;--on:#111219;--n:3" aria-labelledby="rialto-title">
+          <h2 class="project__title" id="rialto-title">Rialto</h2>
+          <div class="project__text">
+            <p class="project__kind">Website, 2023</p>
+            <p>The site for a volunteer-run cinema with one screen. Tonight's film fills the page, and the projectionist updates it from a spreadsheet.</p>
+            <p class="project__stack">Astro, Google Sheets, a lot of posters</p>
+            <ul class="links">
+              <li><a href="https://example.com/rialto">Visit the Rialto</a></li>
+            </ul>
+          </div>
+          <div class="screen" data-screen>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/rialto-1-small.webp" width="840" height="840" /><img src="assets/img/rialto-1.webp" alt="Marker sketches of three cinema home pages, with the one led by tonight's film circled in pink." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/rialto-2-small.webp" width="840" height="840" /><img src="assets/img/rialto-2.webp" alt="Plain list of tonight's films with grey boxes where the posters will go." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version is-current"><source media="(max-width: 899px)" srcset="assets/img/rialto-3-small.webp" width="840" height="840" /><img src="assets/img/rialto-3.webp" alt="Finished Rialto site: The Long Tide in huge type on pink, beside an illustrated sea and sunset." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+          </div>
+          <div class="run" data-run></div>
+          <ol class="commits" data-commits>
+            <li><a class="commit" href="assets/img/rialto-1.webp"><b>Three ideas, pick one</b><span><time datetime="2023-03-04">4 March 2023</time> <code>38f6c0a</code></span></a></li>
+            <li><a class="commit" href="assets/img/rialto-2.webp"><b>Real films, no design yet</b><span><time datetime="2023-04-17">17 April 2023</time> <code>9bd1e57</code></span></a></li>
+            <li><a class="commit is-current" href="assets/img/rialto-3.webp"><b>Give tonight the whole page</b><span><time datetime="2023-06-09">9 June 2023</time> <code>f04ca28</code></span></a></li>
+          </ol>
+          <div class="turn" data-turn><p class="now" data-now aria-hidden="true"><b>Give tonight the whole page</b><span><time datetime="2023-06-09">9 June 2023</time> <code>f04ca28</code></span></p></div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <section class="mail" data-line-end aria-labelledby="mail-title">
+          <p class="mail__commit"><b>HEAD</b> <code>2d7e9b0</code> <time datetime="2026-12-18">18 December 2026</time></p>
+          <h2 class="mail__title" id="mail-title" data-stem-to style="--chars:8"><span>Email me</span></h2>
+          <div class="mail__body">
+            <p class="mail__address"><a href="mailto:hello@bethanfarr.example">hello@bethanfarr.example</a></p>
+            <ul class="links">
+              <li><a href="https://github.com/example">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/example">LinkedIn</a></li>
+            </ul>
+          </div>
+        </section>
+        <div class="foot__row">
+          <p>Bethan Farr, 2026</p>
+          <nav aria-label="Footer">
+            <a href="#work" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+          <!-- Credit link. Delete this line if you would rather not have it. -->
+          <p><a href="https://gsapvault.com/templates/github-pages-portfolio-template">Template by GSAP Vault</a></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

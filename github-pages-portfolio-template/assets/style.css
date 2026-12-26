@@ -1,0 +1,529 @@
+/* ==========================================================================
+   GitHub Pages Portfolio: a developer portfolio laid out as a git history
+
+   One black line runs the length of every page and each project leaves it as a
+   coloured ribbon. The ribbons are drawn by script.js to fit whatever is on
+   the page, so there are no coordinates to maintain here. Change the four
+   project colours in content.json first; they do most of the work.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Special Gothic Expanded One';
+    src: url('fonts/special-gothic-expanded-one.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Special Gothic';
+    src: url('fonts/special-gothic-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Special Gothic';
+    src: url('fonts/special-gothic-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+:root {
+    /* A cool light ground so that both the ribbons and white screenshots stand
+       off it. Text is only ever ink, or the black/white chosen for a ribbon:
+       project colours are for shapes, because pink and green type on this
+       ground would be too faint to read.
+       Measured: ink on ground 16.7:1, ink-soft on ground 6.7:1,
+       white on #3b3bff 6.5:1, ink on #00b56f 7.0:1, ink on #ff5226 5.8:1,
+       ink on #ff7ac6 7.9:1. */
+    --ground: #f0f2f6;
+    --ink: #111219;
+    --ink-soft: #51545f;
+
+    --font-display: 'Special Gothic Expanded One', 'Arial Black', sans-serif;
+    --font-body: 'Special Gothic', 'Helvetica Neue', Arial, sans-serif;
+    --font-hash: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Graph. --lane is the centre of the main line, measured from the page
+       edge. script.js replaces it with the centre of the letter the line grows
+       out of. --bend is the radius of every corner. */
+    --edge: clamp(1rem, 2.3vw, 2.75rem);
+    --bar: 3.75rem;
+    --lane: clamp(56px, 5.2vw, 110px);
+    --rib: clamp(34px, 3vw, 52px);
+    --bend: clamp(72px, 7.4vw, 132px);
+    --knob-w: 112px;
+    --knob-h: 52px;
+
+    --step-title: clamp(2.25rem, 5.6vw, 6.25rem);
+    --step-text: clamp(1.0625rem, 1.25vw, 1.375rem);
+    --step-small: clamp(0.875rem, 0.95vw, 1.0625rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: auto; scroll-padding-top: calc(var(--bar) + 0.75rem); -webkit-text-size-adjust: 100%; background: var(--ground); }
+body {
+    color: var(--ink);
+    font: 400 var(--step-text) / 1.42 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+ul, ol { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; }
+b, dt { font-weight: 600; }
+code { font: 0.9em var(--font-hash); }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.09em; }
+a:hover { text-decoration-thickness: 0.18em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+.skip {
+    position: absolute; left: var(--edge); top: -5rem; z-index: 20;
+    padding: 0.7rem 1rem; background: var(--ink); color: #fff;
+}
+.skip:focus { top: 0.75rem; }
+
+/* The page is the coordinate space for the graph. The graph sits behind all
+   content; ribbons never take pointer events. */
+.page { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; --bay: calc(var(--lane) + var(--bend)); }
+.graph { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.graph path { fill: none; }
+.graph__bead { scale: 0; transform-box: fill-box; transform-origin: center; transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.graph__bead.is-on { scale: 1; }
+main, .foot { position: relative; z-index: 1; }
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+
+/* ------------------------------------------------------------------ top -- */
+
+/* Stays at the top of the window. It is clear while the page is at the top,
+   because the tall letters of the name reach up into it, and turns to
+   frosted glass once anything can pass underneath. */
+.top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; column-gap: 1.5rem;
+    height: var(--bar); padding: 0 var(--edge); font-weight: 600;
+}
+/* Clear enough to see the colours go by, solid enough that the links still read
+   with the black line behind them (about 8:1). */
+.top.is-over {
+    background: rgba(240, 242, 246, 0.72); box-shadow: 0 1px 0 rgba(17, 18, 25, 0.1);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+}
+@media (prefers-reduced-transparency: reduce) { .top.is-over { background: var(--ground); } }
+.top__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* On the home page the name joins the bar when the big one has gone by. */
+.has-js .is-home .top__name { visibility: hidden; opacity: 0; translate: 0 0.5rem; transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.2s; }
+.has-js .is-home .is-past .top__name { visibility: visible; opacity: 1; translate: none; transition-delay: 0s; }
+.top nav, .foot nav { display: flex; gap: clamp(1rem, 2.4vw, 2.5rem); }
+.top nav { flex: none; margin-left: auto; }
+.top a { text-decoration: none; padding: 0.7rem 0; }
+.top a:hover { text-decoration: underline; text-decoration-thickness: 0.12em; }
+.top [aria-current], .foot [aria-current] { text-decoration: underline; text-decoration-thickness: 0.2em; }
+
+/* ----------------------------------------------------------------- hero -- */
+
+.hero__type { position: relative; padding: clamp(0.5rem, 2vh, 1.75rem) var(--edge) 0; }
+.name, .mail__title { font: 400 1em / 0.8 var(--font-display); letter-spacing: 0; }
+.name a { text-decoration: none; }
+.name span, .mail__title span { display: block; white-space: nowrap; width: max-content; }
+.name { font-size: min(calc((100vw - 2 * var(--edge)) / var(--chars) / 0.716), 36vh); margin-left: -0.05em; }
+.hero__intro {
+    position: absolute; right: var(--edge); bottom: 0.35em;
+    width: min(34vw, 25em); font-size: clamp(1.125rem, 1.75vw, 2rem); line-height: 1.24;
+}
+
+.hero__intro.is-below { position: static; width: min(100%, 34em); padding: 3.25rem 0 0 calc(var(--bay) - var(--edge)); }
+.strips { margin-top: clamp(2.25rem, 7vh, 4.5rem); }
+.strips li { padding-left: var(--bay); }
+.strip {
+    --h: clamp(44px, 6.4vh, 72px);
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) 5em; align-items: center;
+    height: var(--h); padding-right: var(--edge);
+    background: var(--c); color: var(--on); text-decoration: none;
+    font-size: clamp(1rem, 1.35vw, 1.5rem); line-height: 1.1;
+}
+.strip b { font: 400 1.18em / 1 var(--font-display); }
+.strip > * { transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.strip span:last-child { text-align: right; }
+.strip:focus-visible { outline-color: var(--on); outline-offset: -7px; }
+@media (hover: hover) {
+    a.strip:hover b, a.strip:hover b + span { translate: 1.1rem 0; }
+}
+
+/* -------------------------------------------------------------- project -- */
+
+.project {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 3.1fr);
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    padding-top: calc(var(--bend) * 0.62);
+    padding-bottom: calc(var(--bend) * 1.42);
+}
+.project[data-side="left"] {
+    padding-left: var(--bay); padding-right: var(--edge);
+    grid-template-areas: "title title" "run run" "commits commits" "text screen" "turn turn";
+}
+.project[data-side="right"] {
+    padding-right: var(--bay); padding-left: var(--edge);
+    grid-template-columns: minmax(0, 3.1fr) minmax(14rem, 1fr);
+    grid-template-areas: "title title" "turn turn" "screen text" "commits commits" "run run";
+}
+/* The first project follows the hero directly; the later ones leave room for
+   the main line to cross the page above their title. */
+.project + .project { padding-top: calc(var(--bend) * 0.72); }
+
+.project__title {
+    grid-area: title; font: 400 var(--step-title) / 0.95 var(--font-display);
+    letter-spacing: -0.01em; margin-bottom: 0.32em; overflow-wrap: anywhere;
+}
+.project__text { grid-area: text; display: grid; gap: 1rem; align-content: start; }
+.project__kind { font-weight: 600; }
+.project__stack { color: var(--ink-soft); font-size: var(--step-small); }
+.links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-weight: 600; }
+.links a { display: inline-block; padding: 0.3rem 0; }
+
+.screen {
+    grid-area: screen; position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    border-radius: clamp(10px, 1.1vw, 18px); background: #fff;
+    box-shadow: 0 0 0 1px rgba(17, 18, 25, 0.08), 0 28px 50px -26px rgba(17, 18, 25, 0.45);
+}
+/* Past the branch line, so the ribbon passes behind the screen. */
+.project[data-side="left"] .screen { margin-top: 1.4rem; }
+.project[data-side="left"] .project__text { margin-top: 1.4rem; }
+.project[data-side="right"] .screen, .project[data-side="right"] .project__text { margin-top: 2rem; }
+
+.version { position: absolute; inset: 0; visibility: hidden; }
+.version.is-current { visibility: visible; }
+.version img { width: 100%; height: 100%; object-fit: cover; }
+.wipe { position: absolute; inset: 0; visibility: hidden; background: var(--c); }
+
+/* The run: the straight part of the branch that carries the commits. Its box
+   is exactly as tall as the ribbon; beads, HEAD and the range hang off it. */
+.run { grid-area: run; position: relative; height: var(--rib); background: var(--c); }
+.has-js .run { background: none; }
+.turn { grid-area: turn; height: var(--rib); }
+.project[data-side="left"] .turn { margin-top: calc(var(--bend) * 0.6); }
+.project[data-side="right"] .run { margin-top: 0.4rem; }
+/* The straight stops where the ribbon starts to bend. */
+.project[data-side="left"] .run, .project[data-side="left"] .commits { margin-right: calc(var(--bay) - var(--edge)); }
+.project[data-side="right"] .run, .project[data-side="right"] .commits { margin-left: calc(var(--bay) - var(--edge)); }
+.now { display: none; }
+
+.commits { grid-area: commits; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.project[data-side="left"] .commits { padding-top: calc((var(--knob-h) - var(--rib)) / 2 + 0.85rem); }
+.project[data-side="right"] .commits { padding: 1.7rem 0 calc((var(--knob-h) - var(--rib)) / 2 + 0.85rem); align-items: end; }
+.commit {
+    display: block; padding: 0.4rem 0.5rem; text-align: center; text-decoration: none;
+    font-size: var(--step-small); line-height: 1.3; color: var(--ink-soft);
+}
+.commit b { display: block; font-size: 1.15em; font-weight: 400; }
+.commit code, .now code { white-space: nowrap; }
+.commit.is-current { color: var(--ink); }
+.commit.is-current b { font-weight: 600; }
+.commit:hover b { text-decoration: underline; text-decoration-thickness: 0.09em; }
+
+.bead {
+    position: absolute; top: 50%; left: calc((var(--i) + 0.5) / var(--n) * 100%);
+    width: calc(var(--rib) * 1.62); aspect-ratio: 1; margin: calc(var(--rib) * -0.81) 0 0 calc(var(--rib) * -0.81);
+    border-radius: 50%; background: var(--c); scale: 0;
+    transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.bead.is-on { scale: 1; }
+.bead.is-on.is-hot { scale: 1.16; }
+
+.knob {
+    position: absolute; top: 50%; left: 0; width: var(--knob-w); height: var(--knob-h);
+    margin: calc(var(--knob-h) / -2) 0 0 calc(var(--knob-w) / -2);
+    pointer-events: none; opacity: 0; transition: opacity 0.2s;
+}
+.knob.is-on { opacity: 1; }
+.knob i {
+    display: flex; align-items: center; justify-content: center; gap: 0.6em; height: 100%;
+    border-radius: 99px; background: var(--ink); color: #fff;
+    font: 600 0.9375rem / 1 var(--font-body);
+    transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.knob i::before, .knob i::after {
+    content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2.5px 2.5px;
+    rotate: 45deg; transition: translate 0.25s;
+}
+.knob i::after { rotate: 225deg; }
+.knob.is-single i::before, .knob.is-single i::after { display: none; }
+.run:hover .knob i::before { translate: -3px 0; }
+.run:hover .knob i::after { translate: 3px 0; }
+.run.is-held .knob i { scale: 0.93; }
+.range:focus-visible ~ .knob i { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* A real range input, stretched so that its thumb lands on each bead. It is
+   transparent; the knob above is what you see. pan-y leaves vertical swipes
+   to the page, so a thumb can scroll past without catching the control. */
+.range {
+    -webkit-appearance: none; appearance: none; position: absolute; z-index: 2;
+    left: calc(50% / var(--n) - var(--knob-w) / 2);
+    width: calc(100% - 100% / var(--n) + var(--knob-w));
+    top: 50%; height: max(var(--knob-h), 56px); margin: 0; translate: 0 -50%;
+    opacity: 0; background: none; cursor: pointer; touch-action: pan-y;
+}
+.range::-webkit-slider-runnable-track { height: 100%; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob-w); height: 100%; cursor: grab; }
+.range::-moz-range-thumb { width: var(--knob-w); height: 100%; border: 0; cursor: grab; }
+.range:active, .range:active::-webkit-slider-thumb { cursor: grabbing; }
+
+/* ---------------------------------------------------------------- about -- */
+
+.about { padding: clamp(0.5rem, 2vh, 1.75rem) var(--edge) calc(var(--bend) * 1.3); }
+.name--about { font-size: min(calc((100vw - 2 * var(--edge)) / var(--chars) / 0.66), 30vh); line-height: 0.86; }
+.about__text {
+    padding: clamp(2.5rem, 6vh, 4.5rem) 0 0 calc(var(--bay) - var(--edge));
+    max-width: calc(var(--bay) + 32em); font-size: clamp(1.25rem, 2.1vw, 2.375rem); line-height: 1.24;
+}
+.about__label { font: 600 var(--step-text) / 1.2 var(--font-body); margin: clamp(2.5rem, 6vh, 4rem) 0 1rem calc(var(--bay) - var(--edge)); }
+
+/* Skills leave the line as ribbons too. These do not come back: the shorter
+   the ribbon, the less often it is used. */
+.strips--skills { margin: 0 0 0 calc(var(--edge) * -1); }
+.strips--skills .strip {
+    width: var(--w); min-height: var(--h); height: auto; padding: 0.6rem 2.25rem 0.6rem 0;
+    grid-template-columns: 11em minmax(0, 1fr); column-gap: 1rem; border-radius: 0 99px 99px 0;
+}
+.strips--skills .strip span:last-child { display: block; text-align: left; }
+
+/* Earlier work: the main line itself carries HEAD, and moving it changes the
+   picture. Rows are equal in height so that each is level with its commit. */
+.earlier {
+    display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 3.4vw, 4rem);
+    padding: calc(var(--bend) * 0.8) 0 calc(var(--bend) * 1.5) var(--edge); align-items: center;
+}
+.earlier__title { grid-column: 1 / -1; font: 400 var(--step-title) / 0.95 var(--font-display); letter-spacing: -0.01em; margin-bottom: 0.45em; }
+.earlier .screen { grid-area: auto; }
+.earlier__rows { position: relative; padding-right: calc(var(--bay) + 0.5rem); }
+.jobs { display: grid; grid-auto-rows: 1fr; }
+.job { display: grid; align-content: center; gap: 0.2rem; height: 100%; padding: 0.85rem 0; text-align: left; font-size: 1em; }
+.job b { font: 400 clamp(1.25rem, 1.95vw, 2.25rem) / 1.05 var(--font-display) !important; }
+.job:hover b, .job.is-current .job__text { color: var(--ink); }
+.job > span { font-size: var(--step-small); }
+.job .job__text { max-width: 27em; }
+/* The job in the picture is the dark one. The space at the sides is for the
+   focus ring. */
+.commit.job { margin-inline: -1rem; padding-inline: 1rem; border-radius: 12px; }
+.commit.job:focus-visible { outline-offset: -3px; }
+.job b { transition: color 0.2s; }
+
+.run--y { --knob-w: min(80px, calc(var(--lane) * 2 - 20px)); --knob-h: 80px; position: absolute; top: 0; bottom: 0; right: calc(var(--lane) - var(--rib) / 2); width: var(--rib); height: auto; }
+.run--y .bead { left: 50%; top: calc((var(--i) + 0.5) / var(--n) * 100%); }
+/* Black on the black line would not show, so this HEAD is cut out of it. */
+.run--y .knob { top: 0; left: 50%; }
+.run--y .knob i { background: var(--ground); color: var(--ink); border: 4px solid var(--ink); flex-direction: column; gap: 0.5em; border-radius: 26px; font-size: 0.875rem; }
+.run--y .knob i::before { rotate: 135deg; translate: 0 2px; }
+.run--y .knob i::after { rotate: -45deg; translate: 0 -2px; }
+.run--y:hover .knob i::before { translate: 0 -1px; }
+.run--y:hover .knob i::after { translate: 0 1px; }
+/* Only HEAD itself can be dragged. The rest of the line lets a finger scroll. */
+.run--y .range {
+    writing-mode: vertical-lr; direction: ltr; pointer-events: none; touch-action: none;
+    left: 50%; top: calc(50% / var(--n) - var(--knob-h) / 2); translate: -50% 0;
+    width: max(var(--knob-w), 48px); height: calc(100% - 100% / var(--n) + var(--knob-h));
+}
+.run--y .range::-webkit-slider-runnable-track { width: 100%; height: 100%; }
+.run--y .range::-webkit-slider-thumb { width: 100%; height: var(--knob-h); pointer-events: auto; }
+.run--y .range::-moz-range-thumb { width: var(--knob-w); height: var(--knob-h); pointer-events: auto; }
+
+/* ------------------------------------------------------------- contact -- */
+
+/* One window tall. The address is the heading, and the line that grows out of
+   it ends in the copy button. */
+.reach { flex: 1; display: flex; flex-direction: column; padding: clamp(0.5rem, 2vh, 1.75rem) var(--edge) clamp(1.5rem, 4vh, 3.5rem); }
+.name--address { font-size: 1rem; line-height: 0.86; margin-left: 0; }
+.name--address a { display: block; width: fit-content; }
+.name--address span { font-size: min(calc((100vw - 2 * var(--edge)) / var(--chars) / 0.64), 36vh); margin-left: -0.05em; }
+.name--address a:hover { text-decoration: none; }
+.reach__text {
+    padding: clamp(2rem, 6vh, 4.5rem) 0 clamp(2rem, 6vh, 4rem) calc(var(--bay) - var(--edge));
+    max-width: calc(var(--bay) + 28em); font-size: clamp(1.25rem, 2.1vw, 2.375rem); line-height: 1.24;
+}
+.reach__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1.5rem, 3vw, 3rem); margin-top: auto; padding-left: calc(var(--bay) - var(--edge) + clamp(0.5rem, 5vw, 6rem)); }
+.reach__row .links { gap: 0.35rem clamp(1.4rem, 3vw, 3rem); }
+.links--icons a { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; text-decoration: none; }
+.links--icons span { text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+.links--icons a:hover span { text-decoration-thickness: 0.18em; }
+.links--icons svg { flex: none; width: 1.5em; height: 1.5em; transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) { .links--icons a:hover svg { translate: 0 -2px; } }
+.copy {
+    display: grid; place-items: center; height: clamp(60px, 5.2vw, 92px); padding: 0 1.6em; border: 0; border-radius: 99px;
+    background: var(--ink); color: #fff; font: 400 clamp(1.125rem, 1.6vw, 1.875rem) / 1 var(--font-display); cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.copy[hidden] { display: none; }
+.copy > span { grid-area: 1 / 1; transition: opacity 0.15s, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.copy__done { opacity: 0; translate: 0 0.7em; }
+.copy__done::before { content: ''; display: inline-block; width: 0.36em; height: 0.7em; margin-right: 0.5em; border: solid currentColor; border-width: 0 0.15em 0.15em 0; rotate: 42deg; translate: 0 -0.08em; }
+.copy.is-done { background: #00b56f; color: var(--ink); }
+.copy.is-done .copy__idle { opacity: 0; translate: 0 -0.7em; }
+.copy.is-done .copy__done { opacity: 1; translate: 0; }
+.copy:active { scale: 0.97; }
+@media (hover: hover) { .copy:hover { scale: 1.04; } }
+/* Announced to screen readers. Seen only when copying is not possible, when it
+   shows the address ready to copy by hand. */
+.copy__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copy__status.is-manual { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-weight: 600; }
+
+/* --------------------------------------------------------------- footer -- */
+
+.mail { padding: calc(var(--bend) * 0.8) var(--edge) clamp(2.5rem, 5vw, 5rem); }
+.mail__commit { padding: 0 0 clamp(2rem, 5vw, 5rem) calc(var(--bay) - var(--edge)); }
+.mail__commit code { margin: 0 0.6em; }
+.mail__title { font-size: min(calc((100vw - 2 * var(--edge)) / var(--chars) / 0.66), 52vh); margin-left: -0.05em; width: fit-content; }
+.mail__body {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 3rem; align-items: baseline;
+    margin-top: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+.mail__address { grid-row: 1; font-size: clamp(1.25rem, 2.7vw, 3rem); line-height: 1.1; font-weight: 600; overflow-wrap: anywhere; }
+
+.foot__row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem;
+    padding: 1.25rem var(--edge) 1.5rem; font-size: var(--step-small); color: var(--ink-soft);
+}
+.foot__row a { display: inline-block; padding: 0.3rem 0; }
+.foot__row nav { font-weight: 600; color: var(--ink); }
+.foot__mail { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.foot__row nav a { text-decoration: none; }
+.foot__row nav a:hover, .foot__row nav [aria-current] { text-decoration: underline; }
+
+/* ----------------------------------------------- before and without JS -- */
+
+/* The ribbons run out of the main line on load. Hidden here, before first
+   paint, so they do not flash. */
+.has-js:not(.is-settled) .strip { clip-path: inset(0 100% 0 0); }
+.has-js.graph-still .strip { clip-path: none; }
+
+/* No script: a plain straight main line and flat branches. */
+html:not(.has-js) .page::before {
+    content: ''; position: absolute; z-index: 0; top: 40vh; bottom: 4rem;
+    left: calc(var(--lane) - var(--rib) / 2); width: var(--rib); background: var(--ink);
+}
+html:not(.has-js) .foot, html:not(.has-js) .mail, html:not(.has-js) .hero__type, html:not(.has-js) .name { background: var(--ground); }
+/* The bar's background comes from the script, so without it the bar scrolls away. */
+html:not(.has-js) .top { position: static; }
+html:not(.has-js) .strips--skills .strip { padding-left: 0.9rem; }
+html:not(.has-js) .run--y { display: none; }
+html:not(.has-js) .earlier { padding-left: var(--bay); }
+html:not(.has-js) .earlier__rows { padding-right: var(--edge); }
+html:not(.has-js) .strip { padding-left: 0.9rem; }
+html:not(.has-js) .project { padding-left: var(--bay); padding-right: var(--edge); }
+
+/* ---------------------------------------------------------------- phone -- */
+
+/* The main line and the branch run side by side down the left edge. Under the
+   screen the branch turns out to carry the commits, then doubles back. */
+@media (max-width: 899px) {
+    :root {
+        --rib: clamp(18px, 4vw, 34px);
+        --lane: clamp(28px, 7.4vw, 66px);
+        --bend: clamp(30px, 8vw, 64px);
+        --hair: clamp(92px, 17vw, 116px);
+        --knob-w: 92px;
+        --knob-h: 46px;
+        --step-title: clamp(2.125rem, 9.6vw, 4.5rem);
+    }
+    .page {
+        --lane-2: calc(var(--lane) + var(--rib) + 6px);
+        --bay: calc(var(--lane-2) + var(--rib) / 2 + 14px);
+    }
+    .hero__type { padding-top: 1rem; }
+    .hero__intro { position: static; width: auto; max-width: 27em; padding: 1.5rem 0 0 calc(var(--bay) - var(--edge)); font-size: clamp(1.1875rem, 3.4vw, 1.625rem); }
+    .strips { margin-top: 2rem; }
+    .strip { --h: 48px; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; }
+    .strip span:last-child { display: none; }
+    .strip span { font-size: 0.9375rem; }
+
+    .project[data-side] {
+        display: block; padding: calc(var(--bend) + 3rem) 0 0 var(--bay);
+    }
+    .project__title { margin-bottom: 0.4em; padding-right: var(--edge); }
+    .project[data-side] .project__text { margin: 0; padding-right: var(--edge); }
+    .project[data-side] .screen { aspect-ratio: 1; margin: 1.75rem 0 0; border-radius: 14px 0 0 14px; }
+    .project[data-side] .run { margin: 2.6rem calc(var(--edge) + var(--hair) / 2 + 2px) 0 0; }
+    .project[data-side] .turn { margin: calc(var(--hair) - var(--rib)) 0 0; height: var(--rib); position: relative; }
+    .has-js .now {
+        display: flex; flex-direction: column; justify-content: center; gap: 0.1rem;
+        position: absolute; left: 0; right: calc(var(--edge) + var(--rib) * 1.4);
+        bottom: 100%; height: calc(var(--hair) - var(--rib)); padding-top: 0.85rem;
+        font-size: 0.875rem; line-height: 1.25;
+    }
+    .now b { font-size: 1.0625rem; }
+    .now span { color: var(--ink-soft); }
+
+    /* The commit list becomes the tap targets on the beads. */
+    .has-js .project { position: relative; }
+    .has-js .project[data-side] .commits { position: relative; z-index: 3; padding: 0; height: 0; margin: 0 calc(var(--edge) + var(--hair) / 2 + 2px) 0 0; pointer-events: none; }
+    .has-js .project .commit {
+        position: relative; width: 44px; height: 48px; margin: calc(var(--rib) / -2 - 24px) auto 0;
+        padding: 0; overflow: hidden; color: transparent; pointer-events: auto; user-select: none;
+    }
+    .has-js .project .commit > * { position: absolute; left: 60px; width: 200px; }
+    .has-js .project .commit.is-current { pointer-events: none; color: transparent; }
+    html:not(.has-js) .project .commits { display: block; margin: 0 !important; padding: 1rem var(--edge) 0 0 !important; }
+    html:not(.has-js) .commit { text-align: left; padding-left: 0; }
+
+    .about { padding-top: 1rem; padding-bottom: 1rem; }
+    .about__text, .reach__text { padding-left: calc(var(--bay) - var(--edge)); font-size: clamp(1.1875rem, 3.4vw, 1.625rem); }
+    .about__label { margin-left: calc(var(--bay) - var(--edge)); }
+    .strips--skills .strip { --h: 66px; width: calc(var(--w) * 0.7 + 30%); display: block; padding: 0.75rem 1.75rem 0.75rem 0; }
+    .strips--skills .strip b { display: block; margin-bottom: 0.3rem; }
+
+    .earlier { display: block; padding: 4.5rem 0 2.5rem var(--bay); }
+    .earlier__title { padding-right: var(--edge); }
+    .earlier .screen { aspect-ratio: auto; height: min(66vw, 38vh); height: min(66vw, 38svh); min-height: 11rem; border-radius: 0 0 0 14px; }
+
+    .earlier__rows { margin: 1rem 0 0 calc(var(--bay) * -1); padding: 0 var(--edge) 0 var(--bay); }
+    /* The picture waits under the menu while the jobs go past. Its margin is
+       the height of a job, so that it leaves with the last one and never
+       covers it. */
+    @media (min-height: 560px) {
+        .earlier .screen { position: sticky; top: var(--bar); z-index: 2; margin-bottom: 9rem; }
+        .earlier__rows { margin-top: -8rem; }
+    }
+    .job { padding: 0.7rem 0; }
+    .run--y { right: auto; left: calc(var(--lane) - var(--rib) / 2); }
+    .run--y { --knob-w: min(46px, calc(var(--lane) * 2 - 6px)); --knob-h: 58px; }
+    .run--y .knob i { font-size: 0; gap: 10px; }
+
+    .reach__text { font-size: clamp(1.4375rem, 5.6vw, 2rem); padding-bottom: clamp(2.5rem, 9vh, 5.5rem); }
+    .reach__row { margin-top: 0; padding-left: calc(var(--bay) - var(--edge) + 0.25rem); }
+    .mail__commit { padding: 0 0 2.5rem calc(var(--lane) + var(--rib) + 1.4rem - var(--edge)); font-size: 0.9375rem; }
+    .mail__body { display: block; }
+    .mail__body .links { margin-top: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .has-js .strip { clip-path: none; }
+    .links--icons svg, .has-js .is-home .top__name, .job b, .strip > *, .copy, .copy > span, .bead, .graph__bead, .knob, .knob i, .knob i::before, .knob i::after { transition: none; }
+}
+
+/* ------------------------------------------------------- between pages -- */
+
+/* Ordinary page loads. Where the browser supports it, the old page fades, the
+   new heading runs out from the left, and the main line stays: script.js marks
+   the stretch of line in the window on both pages, so it slides from where it
+   was to where it is going. Delete this block for a plain load. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .top { view-transition-name: top; }
+    .is-home .name { view-transition-name: home; }
+    .is-about .name { view-transition-name: about; }
+    .is-contact .name { view-transition-name: contact; }
+
+    ::view-transition { background: var(--ground); }
+    ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1); }
+    ::view-transition-old(root), ::view-transition-old(home), ::view-transition-old(about), ::view-transition-old(contact) {
+        animation: page-out 0.1s linear both;
+    }
+    ::view-transition-new(root) { animation: page-in 0.2s 0.1s ease-out both; }
+    ::view-transition-new(home), ::view-transition-new(about), ::view-transition-new(contact) {
+        animation: name-in 0.36s 0.1s cubic-bezier(0.3, 0, 0.1, 1) both;
+    }
+    ::view-transition-old(main-line), ::view-transition-new(main-line) { height: 100%; width: 100%; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+@keyframes name-in { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+.main-line { position: fixed; z-index: 0; background: var(--ink); view-transition-name: main-line; pointer-events: none; }

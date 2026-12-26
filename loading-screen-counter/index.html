@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Loading Screen Counter Demo | GSAP Vault</title>
+  <!-- First in the head, so the cover is up before anything paints. It leaves
+       the page alone for reduced motion and for repeat visits in "once" mode,
+       and gives the page back if the scripts have not arrived in 5 seconds. -->
+  <script data-cfasync="false">
+    (function (html) {
+      var seen = null;
+      try { seen = sessionStorage.getItem('loading-counter-seen'); } catch (e) {}
+      var skip = seen || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      html.dataset.counter = skip ? 'done' : 'loading';
+      setTimeout(function () { if (!window.loadingCounter) html.dataset.counter = 'done'; }, 5000);
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&display=swap">
+</head>
+<body>
+  <!-- The counter. A direct child of <body>; the script draws the numerals. -->
+  <div class="counter" data-loading-counter data-counter-min="1.6" data-counter-max="8"></div>
+
+  <!-- Your page. data-counter-hero settles as the view arrives, and
+       data-counter-reveal marks what comes in at the end of the flight. -->
+  <main class="lido">
+    <picture class="lido__photo" data-counter-hero>
+      <source media="(max-aspect-ratio: 85/100)" srcset="assets/img/lido-tall.webp" width="900" height="1518">
+      <img src="assets/img/lido-wide.webp" width="2000" height="1125" fetchpriority="high" alt="A swimmer in a purple cap smiling beside the lane rope of an outdoor pool">
+    </picture>
+
+    <header class="lido__bar" data-counter-reveal>
+      <a class="lido__name" href="#top">Eastbrook Lido</a>
+      <nav aria-label="Main">
+        <ul class="lido__links">
+          <li><a href="#times">Swim times</a></li>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#visit">Find us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="lido__copy">
+      <h1 data-counter-reveal>Warm water, all winter.</h1>
+      <p class="lido__line" data-counter-reveal>A 50 metre outdoor pool, heated to 27 degrees and open from six every morning.</p>
+      <div class="lido__actions" data-counter-reveal>
+        <a class="lido__book" href="#book">Book a swim</a>
+        <button class="lido__replay" type="button" data-counter-replay hidden>Replay</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>

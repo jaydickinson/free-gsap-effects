@@ -1,0 +1,181 @@
+<!-- The markup of the site. "layout" is the document every page shares: head,
+     navigation and footer. "home", "about" and "contact" are what goes inside
+     it. Edit it here, then run build.mjs, which fills in the values from
+     content.json and writes the finished pages. -->
+
+<template data-part="layout">
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta name="theme-color" content="#f0f2f6" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/special-gothic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css" />
+    <!-- Runs before first paint. .has-js comes off again if script.js never
+         arrives, which leaves a plain, readable page. .is-settled is for
+         arriving from another page of this site, or with Back: the page is
+         then shown as it should be, with no opening animation. -->
+    <script data-cfasync="false">(function(d,w){d.classList.add('has-js');var f=function(u){return u.split(/[?#]/)[0].replace(/[^/]*$/,'')},n=w.performance&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward')||(document.referrer&&f(document.referrer)===f(location.href)))d.classList.add('is-settled');if(document.fonts)document.fonts.forEach(function(x){x.load().catch(function(){})});setTimeout(function(){if(!d.classList.contains('js-ready'))d.classList.remove('has-js')},4000)})(document.documentElement,window)</script>
+    <script type="application/ld+json">{{{person}}}</script>
+    <!-- blocking="render" keeps the last page on screen until the line on this
+         one has been measured. GSAP comes after it, so a slow CDN never holds
+         the page up. -->
+    <script defer blocking="render" src="assets/script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  </head>
+  <body class="is-{{id}}">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Written by tools/build.mjs: the words come from content.json and the
+         markup from tools/markup.html. Change it there and run the script, or
+         ignore the script and edit this page by hand. -->
+    <div class="page" data-graph>
+      <header class="top" data-top>
+        <a class="top__name" href="{{nameLink}}">{{fullName}}</a>
+        <nav aria-label="Main">
+          {{#menu}}
+          <a href="{{href}}"{{#current}} aria-current="page"{{/current}}>{{nav}}</a>
+          {{/menu}}
+        </nav>
+      </header>
+
+      <main id="content">
+        {{>page}}
+      </main>
+
+      <footer class="foot">
+        {{#signOff}}
+        <section class="mail" data-line-end aria-labelledby="mail-title">
+          <p class="mail__commit"><b>HEAD</b> <code>{{footer.hash}}</code> <time datetime="{{footer.date}}">{{footer.dateText}}</time></p>
+          <h2 class="mail__title" id="mail-title" data-stem-to style="--chars:{{footer.chars}}"><span>{{footer.heading}}</span></h2>
+          <div class="mail__body">
+            <p class="mail__address"><a href="mailto:{{contact.email}}">{{contact.email}}</a></p>
+            <ul class="links">
+              {{#contact.links}}
+              <li><a href="{{url}}">{{label}}</a></li>
+              {{/contact.links}}
+            </ul>
+          </div>
+        </section>
+        {{/signOff}}
+        <div class="foot__row">
+          <p>{{fullName}}, {{year}}</p>
+          {{#signOff}}
+          <nav aria-label="Footer">
+            {{#menu}}
+            <a href="{{href}}"{{#current}} aria-current="page"{{/current}}>{{nav}}</a>
+            {{/menu}}
+          </nav>
+          {{/signOff}}
+          {{#compact}}
+          <p class="foot__mail"><a href="mailto:{{contact.email}}">{{contact.email}}</a></p>
+          {{/compact}}
+          <!-- Credit link. Delete this line if you would rather not have it. -->
+          <p><a href="https://gsapvault.com/templates/github-pages-portfolio-template">Template by GSAP Vault</a></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+</template>
+
+<template data-part="home">
+  <section class="hero" data-hero>
+    <div class="hero__type">
+      <h1 class="name" data-stem-from style="--chars:{{nameChars}}">{{#name}}<span>{{.}}</span> {{/name}}</h1>
+      <p class="hero__intro{{introPlace}}" data-intro>{{intro}}</p>
+    </div>
+    <ul class="strips" id="work">
+      {{#projects}}
+      <li><a class="strip" href="#{{id}}" data-strip style="--c:{{color}};--on:{{on}}"><b>{{name}}</b><span>{{kind}}</span><span>{{year}}</span></a></li>
+      {{/projects}}
+    </ul>
+  </section>
+  {{>projects}}
+</template>
+
+<template data-part="projects">
+  {{#projects}}
+  <section class="project" id="{{id}}" data-lane data-side="{{side}}" data-project style="--c:{{color}};--on:{{on}};--n:{{count}}" aria-labelledby="{{id}}-title">
+    <h2 class="project__title" id="{{id}}-title">{{name}}</h2>
+    <div class="project__text">
+      <p class="project__kind">{{kind}}, {{year}}</p>
+      <p>{{text}}</p>
+      <p class="project__stack">{{stack}}</p>
+      <ul class="links">
+        {{#links}}
+        <li><a href="{{url}}">{{label}}</a></li>
+        {{/links}}
+      </ul>
+    </div>
+    <div class="screen" data-screen>
+      {{#commits}}
+      <picture class="version{{state}}"><source media="(max-width: 899px)" srcset="assets/img/{{small}}" width="840" height="840" /><img src="assets/img/{{image}}" alt="{{alt}}" width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+      {{/commits}}
+    </div>
+    <div class="run" data-run></div>
+    <ol class="commits" data-commits>
+      {{#commits}}
+      <li><a class="commit{{state}}" href="assets/img/{{image}}"><b>{{message}}</b><span><time datetime="{{date}}">{{dateText}}</time> <code>{{hash}}</code></span></a></li>
+      {{/commits}}
+    </ol>
+    <div class="turn" data-turn>{{#latest}}<p class="now" data-now aria-hidden="true"><b>{{message}}</b><span><time datetime="{{date}}">{{dateText}}</time> <code>{{hash}}</code></span></p>{{/latest}}</div>
+  </section>
+  {{/projects}}
+</template>
+
+<template data-part="about">
+  <section class="about" data-lane>
+    <h1 class="name name--about" data-stem-from style="--chars:{{about.chars}}">{{#about.heading}}<span>{{.}}</span> {{/about.heading}}</h1>
+    <p class="about__text" data-intro>{{about.text}}</p>
+    <h2 class="about__label">{{about.skillsHeading}}</h2>
+    <ul class="strips strips--skills">
+      {{#about.skills}}
+      <li style="--w:{{width}}%"><div class="strip" data-strip="scroll" style="--c:{{color}};--on:{{on}}"><b>{{name}}</b><span>{{items}}</span></div></li>
+      {{/about.skills}}
+    </ul>
+  </section>
+  <section class="earlier" data-lane data-project data-axis="y" style="--c:var(--ink);--n:{{about.count}}" aria-labelledby="earlier-title">
+    <h2 class="earlier__title" id="earlier-title">{{about.earlierHeading}}</h2>
+    <div class="screen" data-screen>
+      {{#about.earlier}}
+      <picture class="version{{state}}"><source media="(max-width: 899px)" srcset="assets/img/{{small}}" width="840" height="840" /><img src="assets/img/{{image}}" alt="{{alt}}" width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+      {{/about.earlier}}
+    </div>
+    <div class="earlier__rows">
+      <div class="run run--y" data-run></div>
+      <ol class="jobs">
+        {{#about.earlier}}
+        <li><a class="commit job{{state}}" href="assets/img/{{image}}"><b>{{name}}</b><span>{{place}}, {{year}}</span><span class="job__text">{{text}}</span></a></li>
+        {{/about.earlier}}
+      </ol>
+    </div>
+  </section>
+</template>
+
+<template data-part="contact">
+  <section class="reach">
+    <h1 class="name name--address" data-stem-from data-fit="each" data-address="{{contact.email}}"><a href="mailto:{{contact.email}}" aria-label="{{contact.email}}">{{#contact.lines}}<span style="--chars:{{length}}">{{text}}</span>{{/contact.lines}}</a></h1>
+    <p class="reach__text" data-intro>{{contact.text}}</p>
+    <div class="reach__row">
+      <!-- The main line ends in this button. Without JavaScript it stays
+           hidden, and the address above is an ordinary email link. -->
+      <button class="copy" type="button" data-copy="{{contact.email}}" data-line-to hidden><span class="copy__idle">Copy address</span><span class="copy__done" aria-hidden="true">Copied</span></button>
+      <p class="copy__status" role="status"></p>
+      <ul class="links links--icons">
+        {{#contact.links}}
+        <li><a href="{{url}}">{{{svg}}}<span>{{label}}</span></a></li>
+        {{/contact.links}}
+      </ul>
+    </div>
+  </section>
+</template>

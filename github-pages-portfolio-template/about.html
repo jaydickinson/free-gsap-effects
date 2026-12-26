@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Bethan Farr</title>
+    <meta name="description" content="Bethan Farr has built for the web since 2016, at a newspaper, a ferry company and independently. Skills, tools and four earlier jobs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About Bethan Farr" />
+    <meta property="og:description" content="Bethan Farr has built for the web since 2016, at a newspaper, a ferry company and independently. Skills, tools and four earlier jobs." />
+    <meta name="theme-color" content="#f0f2f6" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/special-gothic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css" />
+    <!-- Runs before first paint. .has-js comes off again if script.js never
+         arrives, which leaves a plain, readable page. .is-settled is for
+         arriving from another page of this site, or with Back: the page is
+         then shown as it should be, with no opening animation. -->
+    <script data-cfasync="false">(function(d,w){d.classList.add('has-js');var f=function(u){return u.split(/[?#]/)[0].replace(/[^/]*$/,'')},n=w.performance&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward')||(document.referrer&&f(document.referrer)===f(location.href)))d.classList.add('is-settled');if(document.fonts)document.fonts.forEach(function(x){x.load().catch(function(){})});setTimeout(function(){if(!d.classList.contains('js-ready'))d.classList.remove('has-js')},4000)})(document.documentElement,window)</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bethan Farr","jobTitle":"Front-end developer","email":"hello@bethanfarr.example","sameAs":["https://github.com/example","https://www.linkedin.com/in/example"]}</script>
+    <!-- blocking="render" keeps the last page on screen until the line on this
+         one has been measured. GSAP comes after it, so a slow CDN never holds
+         the page up. -->
+    <script defer blocking="render" src="assets/script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  </head>
+  <body class="is-about">
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Written by tools/build.mjs: the words come from content.json and the
+         markup from tools/markup.html. Change it there and run the script, or
+         ignore the script and edit this page by hand. -->
+    <div class="page" data-graph>
+      <header class="top" data-top>
+        <a class="top__name" href="index.html">Bethan Farr</a>
+        <nav aria-label="Main">
+          <a href="index.html#work">Work</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <main id="content">
+        <section class="about" data-lane>
+          <h1 class="name name--about" data-stem-from style="--chars:11"><span>Ten years</span> <span>in browsers</span> </h1>
+          <p class="about__text" data-intro>I have been building for the web since 2016, first at a newspaper, then at a ferry company, and on my own since 2022. I do my best work with one or two other people and a problem I can go and look at.</p>
+          <h2 class="about__label">What I use</h2>
+          <ul class="strips strips--skills">
+            <li style="--w:100%"><div class="strip" data-strip="scroll" style="--c:#3b3bff;--on:#ffffff"><b>Every day</b><span>TypeScript, CSS, Svelte, React, SVG</span></div></li>
+            <li style="--w:79%"><div class="strip" data-strip="scroll" style="--c:#00b56f;--on:#111219"><b>Often</b><span>Node, Postgres, React Native, Figma</span></div></li>
+            <li style="--w:58%"><div class="strip" data-strip="scroll" style="--c:#ff5226;--on:#111219"><b>Learning</b><span>Rust, slowly</span></div></li>
+          </ul>
+        </section>
+        <section class="earlier" data-lane data-project data-axis="y" style="--c:var(--ink);--n:4" aria-labelledby="earlier-title">
+          <h2 class="earlier__title" id="earlier-title">Earlier work</h2>
+          <div class="screen" data-screen>
+            <picture class="version is-current"><source media="(max-width: 899px)" srcset="assets/img/job-results-small.webp" width="840" height="840" /><img src="assets/img/job-results.webp" alt="Hands sorting folded ballot papers into banded bundles on a long table in a sports hall." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/job-parcel-small.webp" width="840" height="840" /><img src="assets/img/job-parcel.webp" alt="Brown parcels strapped to a metal trolley on the wet green deck of a ferry, with the coast behind." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/job-system-small.webp" width="840" height="840" /><img src="assets/img/job-system.webp" alt="Two hands arranging rounded paper shapes in navy, yellow, red and white on a wooden table." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+            <picture class="version"><source media="(max-width: 899px)" srcset="assets/img/job-rain-small.webp" width="840" height="840" /><img src="assets/img/job-rain.webp" alt="Copper and steel rain gauge dripping on a hillside, with rain crossing the valley below." width="1600" height="1000" loading="lazy" decoding="async" /></picture>
+          </div>
+          <div class="earlier__rows">
+            <div class="run run--y" data-run></div>
+            <ol class="jobs">
+              <li><a class="commit job is-current" href="assets/img/job-results.webp"><b>Election results</b><span>Western Tribune, 2022</span><span class="job__text">A map of every ward, redrawn as each count came in. It stayed up all night.</span></a></li>
+              <li><a class="commit job" href="assets/img/job-parcel.webp"><b>Parcel tracking</b><span>Ferryline, 2021</span><span class="job__text">One page that says where your parcel is and when to be at home.</span></a></li>
+              <li><a class="commit job" href="assets/img/job-system.webp"><b>Design system</b><span>Ferryline, 2019</span><span class="job__text">Forty components became eleven, and people started using them.</span></a></li>
+              <li><a class="commit job" href="assets/img/job-rain.webp"><b>Rainfall maps</b><span>Western Tribune, 2017</span><span class="job__text">My first map. Every rain gauge in the region, hour by hour.</span></a></li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <section class="mail" data-line-end aria-labelledby="mail-title">
+          <p class="mail__commit"><b>HEAD</b> <code>2d7e9b0</code> <time datetime="2026-12-18">18 December 2026</time></p>
+          <h2 class="mail__title" id="mail-title" data-stem-to style="--chars:8"><span>Email me</span></h2>
+          <div class="mail__body">
+            <p class="mail__address"><a href="mailto:hello@bethanfarr.example">hello@bethanfarr.example</a></p>
+            <ul class="links">
+              <li><a href="https://github.com/example">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/example">LinkedIn</a></li>
+            </ul>
+          </div>
+        </section>
+        <div class="foot__row">
+          <p>Bethan Farr, 2026</p>
+          <nav aria-label="Footer">
+            <a href="index.html#work">Work</a>
+            <a href="about.html" aria-current="page">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+          <!-- Credit link. Delete this line if you would rather not have it. -->
+          <p><a href="https://gsapvault.com/templates/github-pages-portfolio-template">Template by GSAP Vault</a></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

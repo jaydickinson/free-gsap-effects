@@ -2,9 +2,19 @@
 
 ![Free GSAP effects in motion: parallax hero, scroll text highlight, 3D card flip and the link-in-bio template](./demo.gif)
 
-Ten free, production-ready GSAP animation effects, eleven animated UI components and eight complete website templates, all MIT licensed. Copy, paste, and ship. Everything is self-contained, framework-agnostic, accessible, and memory-safe.
+Eleven free, production-ready GSAP animation effects, eleven animated UI components and nine complete website templates, all MIT licensed. Copy, paste, and ship. Everything is self-contained, framework-agnostic, accessible, and memory-safe.
 
-From [GSAP Vault](https://gsapvault.com), a library of 200 copy-paste GSAP animation effects, 61 UI components and 125 complete website templates.
+From [GSAP Vault](https://gsapvault.com), a library of 201 copy-paste GSAP animation effects, 61 UI components and 127 complete website templates.
+
+## New
+
+**[GitHub Pages Portfolio](./github-pages-portfolio-template)**: A three-page developer portfolio website, laid out as a git history. Each project is a coloured branch off one main line, and dragging along it shows the project from first sketch to finished version. Edit one JSON file and publish on GitHub Pages.
+
+[![GitHub Pages Portfolio in motion](./media/github-pages-portfolio-template.gif)](./github-pages-portfolio-template)
+
+**[Loading Screen Counter](./loading-screen-counter)**: A free GSAP preloader where the counter is the door: screen-filling numerals count real load progress, then the view flies through the hole in the last zero of 100 and onto your page.
+
+[![Loading Screen Counter in motion](./media/loading-screen-counter.gif)](./loading-screen-counter)
 
 ## The Effects
 
@@ -19,6 +29,7 @@ From [GSAP Vault](https://gsapvault.com), a library of 200 copy-paste GSAP anima
 | [Image Clip Reveal](./image-clip-reveal) | A cinematic image reveal where a directional polygon aperture opens as the photograph settles from a restrained Ken Burns scale and its caption lands. | [Demo](https://gsapvault.com/effects/image-clip-reveal) |
 | [Hover Underline](./hover-underline) | Four material link underlines (an exit-through line, marker sweep, hand-drawn wave, and an endlessly travelling wave) with coordinated type and active-index responses. | [Demo](https://gsapvault.com/effects/hover-underline) |
 | [Scroll Text Highlight](./scroll-text-highlight) | A scrubbed orange-to-lime reading front lifts each active word before completed copy settles to white and unread copy remains ghosted. | [Demo](https://gsapvault.com/effects/scroll-text-highlight) |
+| [Loading Screen Counter](./loading-screen-counter) | A free GSAP preloader where the counter is the door: screen-filling numerals count real load progress, then the view flies through the hole in the last zero of 100 and onto your page. | [Demo](https://gsapvault.com/effects/loading-screen-counter) |
 | [CSS Scroll Reveal](./css-scroll-reveal) | Native CSS scroll-driven reveals for crisp fade, slide, and scale entrances with accessible static fallbacks and no animation JavaScript. | [Demo](https://gsapvault.com/effects/css-scroll-reveal) |
 
 ## The UI Components
@@ -54,6 +65,7 @@ Complete single-purpose web pages, not just isolated effects: open `index.html` 
 | [Waitlist Page Template](./waitlist-page-template) | A one-screen pre-launch waitlist page built round one product photograph: visitors drag the radio's tuning knob, static gives way to stations that tune in the price, materials and batch, and launch day holds the email sign-up. Worked example: a pocket radio from a Glasgow workshop. | [Demo](https://gsapvault.com/templates/waitlist-page-template) |
 | [Online CV](./online-cv-template) | A one-page online CV website: the A4 CV itself on an ultramarine desk, with a switch between a one-page and a full two-page CV, PDF download, print and email. Fills from your LinkedIn data export. Suits teachers, nurses, engineers, solicitors and graduates. | [Demo](https://gsapvault.com/templates/online-cv-template) |
 | [Sticker Link in Bio](./sticker-link-in-bio-template) | A free creator profile page whose link cards toss onto the page like stickers landing on a desk, drag anywhere with momentum, and tween back into a neat stack on 'Tidy up' - while a tap always just opens the link. | [Demo](https://gsapvault.com/templates/sticker-link-in-bio-template) |
+| [GitHub Pages Portfolio](./github-pages-portfolio-template) | A three-page developer portfolio website, laid out as a git history. Each project is a coloured branch off one main line, and dragging along it shows the project from first sketch to finished version. Edit one JSON file and publish on GitHub Pages. | [Demo](https://gsapvault.com/templates/github-pages-portfolio-template) |
 
 
 ## Quick Start
@@ -92,7 +104,7 @@ AI is optional. Every folder is ordinary, documented HTML, CSS and JavaScript, a
 
 ### Claude Code, Cursor and Codex: install the skill
 
-This repo ships an agent skill, `skills/gsap-vault`, that knows the whole GSAP Vault catalogue (430 products, free and paid), fetches any free one straight from this repo, and carries the integration rules. Install it into your project or globally:
+This repo ships an agent skill, `skills/gsap-vault`, that knows the whole GSAP Vault catalogue (433 products, free and paid), fetches any free one straight from this repo, and carries the integration rules. Install it into your project or globally:
 
 ```bash
 npx skills add jaydickinson/free-gsap-effects
@@ -109,7 +121,7 @@ Then ask your assistant for what you need ("add a parallax hero to the landing p
 
 ## Want more?
 
-This repo is the free tier of [GSAP Vault](https://gsapvault.com). The full library has 200 effects, 61 UI components and 125 templates, including scroll-image sequences, infinite marquees, draggable galleries, text scramble/decode, magnetic cursors, particle systems, and complete portfolio, restaurant, and SaaS landing templates.
+This repo is the free tier of [GSAP Vault](https://gsapvault.com). The full library has 201 effects, 61 UI components and 127 templates, including scroll-image sequences, infinite marquees, draggable galleries, text scramble/decode, magnetic cursors, particle systems, and complete portfolio, restaurant, and SaaS landing templates.
 
 - Browse everything: [effects](https://gsapvault.com/effects), [templates](https://gsapvault.com/templates) and [UI elements](https://gsapvault.com/ui-elements)
 - By category: [GSAP effects by type](https://gsapvault.com/gsap-effects), [templates by use case](https://gsapvault.com/templates), [every category page](https://gsapvault.com/categories)

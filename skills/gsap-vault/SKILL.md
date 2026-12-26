@@ -13,9 +13,9 @@ description: >-
 
 # GSAP Vault
 
-A library of 200 GSAP effects, 125 complete website templates and
+A library of 201 GSAP effects, 127 complete website templates and
 61 UI components, all plain HTML, CSS and JavaScript on the same folder
-contract. 29 are free and MIT licensed in https://github.com/jaydickinson/free-gsap-effects.
+contract. 31 are free and MIT licensed in https://github.com/jaydickinson/free-gsap-effects.
 The rest are sold at https://gsapvault.com; the buyer downloads a zip with the same contract.
 
 Every product folder:
@@ -71,6 +71,7 @@ Free products right now:
 - `online-cv-template` (template): Online CV
 - `sticker-link-in-bio-template` (template): Sticker Link in Bio
 - `spotlight-background` (effect): Spotlight Background
+- `github-pages-portfolio-template` (template): GitHub Pages Portfolio
 - `3d-card-flip` (effect): 3D Card Flip Gallery
 - `scroll-progress` (effect): Scroll Progress Indicator
 - `typewriter-text` (effect): Typewriter Text
@@ -78,6 +79,7 @@ Free products right now:
 - `image-clip-reveal` (effect): Image Clip Reveal
 - `hover-underline` (effect): Hover Underline
 - `scroll-text-highlight` (effect): Scroll Text Highlight
+- `loading-screen-counter` (effect): Loading Screen Counter
 - `hamburger-fullscreen-menu` (UI element): Fullscreen Hamburger Menu
 - `accordion-sidebar-nav` (UI element): Collapsible Sidebar Menu
 - `ios-toggle-switch` (UI element): iOS Toggle Switch

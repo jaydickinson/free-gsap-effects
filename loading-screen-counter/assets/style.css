@@ -1,0 +1,180 @@
+/* ============================================
+   LOADING SCREEN COUNTER: copy this part
+   ============================================ */
+:root {
+    --counter-ground: #ff4f8b;
+    --counter-ink: #121212;
+}
+
+/* At rest the overlay is only a one-pixel home for the screen reader message.
+   It covers the window while <html data-counter> says loading or running, so
+   with no JavaScript it never appears. */
+.counter {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.counter__art { display: none; }
+
+html[data-counter="loading"] .counter,
+html[data-counter="running"] .counter {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: auto;
+    height: auto;
+    clip-path: none;
+}
+/* Before the script has drawn anything: plain ground, and a page beneath that
+   cannot be reached with the keyboard. */
+html[data-counter="loading"] .counter { background: var(--counter-ground); }
+html[data-counter="loading"] body > :not([data-loading-counter]) { visibility: hidden; }
+
+html[data-counter="running"] .counter__art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.counter__ground { fill: var(--counter-ground); }
+.counter__ink { fill: var(--counter-ink); }
+.counter__stroke { fill: none; stroke: var(--counter-ink); stroke-width: 1; }
+.counter__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* No scrolling while the page is covered. */
+html[data-counter="loading"],
+html[data-counter="running"] { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    html .counter { display: none !important; }
+}
+
+/* ============================================
+   THE DEMO PAGE: replace with your own
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; background: #0b3f4a; }
+body {
+    margin: 0;
+    font-family: "Mona Sans", system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+::selection { background: #ff4f8b; color: #121212; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.lido {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: clamp(18px, 2.4vw, 34px) clamp(20px, 3vw, 44px);
+}
+.lido__photo { position: absolute; inset: 0; }
+.lido__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 81% 50%;
+}
+/* Shade under the copy, on the photo itself so the two move together. */
+.lido__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgb(4 40 50 / .62), transparent 26%),
+        linear-gradient(to right, rgb(4 44 55 / .84), rgb(4 44 55 / .62) 38%, transparent 66%);
+}
+
+.lido__bar,
+.lido__copy { position: relative; }
+.lido__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.lido a { color: inherit; text-decoration: none; }
+.lido__name { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.lido__links { display: flex; gap: clamp(18px, 2.6vw, 36px); margin: 0; padding: 0; list-style: none; }
+.lido__links a { padding-block: 10px; }
+.lido__links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+.lido__copy { max-width: 46rem; }
+.lido h1 {
+    margin: 0 0 18px;
+    font-size: clamp(44px, 6.6vw, 96px);
+    font-weight: 700;
+    line-height: .96;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+.lido__line { margin: 0 0 26px; max-width: 26rem; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; font-weight: 500; }
+.lido__actions { display: flex; align-items: center; gap: 22px; }
+.lido .lido__book {
+    padding: 15px 24px;
+    border-radius: 999px;
+    background: #fff;
+    color: #121212;
+    font-size: 16px;
+    font-weight: 600;
+}
+.lido__book:hover { background: #ffd9e5; }
+.lido__replay {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.lido__replay:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+/* Tall screens: the copy moves to the top, clear of the swimmer. */
+@media (max-aspect-ratio: 85/100) {
+    .lido { justify-content: flex-start; gap: clamp(28px, 6svh, 64px); }
+    .lido { background: #06323d; }
+    .lido__photo { top: 22%; }
+    .lido__photo img { object-position: 50% 65%; }
+    .lido__photo::after {
+        background: linear-gradient(to bottom, #06323d, rgb(6 50 61 / .72) 18%, transparent 46%);
+    }
+    .lido h1 { font-size: clamp(42px, 12.5vw, 88px); }
+}
+/* Small screens where the copy covers more of the photo. */
+@media (max-aspect-ratio: 85/100) and (max-height: 700px) {
+    .lido__photo::after {
+        background: linear-gradient(to bottom, #06323d, rgb(6 50 61 / .8) 34%, transparent 58%);
+    }
+}
+@media (min-aspect-ratio: 85/100) and (max-height: 500px) {
+    .lido h1 { font-size: 44px; margin-bottom: 12px; }
+    .lido__line { margin-bottom: 18px; }
+    .lido__photo::after {
+        background:
+            linear-gradient(to bottom, rgb(4 40 50 / .8), rgb(4 40 50 / .55) 22%, transparent 42%),
+            linear-gradient(to right, rgb(4 44 55 / .92), rgb(4 44 55 / .84) 48%, transparent 74%);
+    }
+}
+@media (max-width: 560px) {
+    .lido__links li:not(:last-child) { display: none; }
+}

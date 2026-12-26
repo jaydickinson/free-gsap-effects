@@ -1,0 +1,142 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "file": "index.html",
+      "nav": "Work",
+      "title": "Bethan Farr, front-end developer in Cardiff",
+      "description": "Bethan Farr is a front-end developer in Cardiff. Four projects, each shown from first sketch to finished version."
+    },
+    {
+      "id": "about",
+      "file": "about.html",
+      "nav": "About",
+      "title": "About Bethan Farr",
+      "description": "Bethan Farr has built for the web since 2016, at a newspaper, a ferry company and independently. Skills, tools and four earlier jobs."
+    },
+    {
+      "id": "contact",
+      "file": "contact.html",
+      "nav": "Contact",
+      "title": "Contact Bethan Farr",
+      "description": "Email Bethan Farr about front-end contract work. Free from March 2027, two to four days a week."
+    }
+  ],
+  "name": ["Bethan", "Farr"],
+  "role": "Front-end developer",
+  "intro": "I am a front-end developer in Cardiff. I build small, useful software and look after it once people start using it.",
+  "projects": [
+    {
+      "id": "backshift",
+      "name": "Backshift",
+      "kind": "Web app",
+      "year": "2025",
+      "color": "#3b3bff",
+      "text": "A staff rota for cafés. The week fits on one page, and swapping a shift means dragging it to someone else. Eleven cafés in south Wales use it.",
+      "stack": "TypeScript, Svelte, Postgres",
+      "links": [
+        { "label": "Visit Backshift", "url": "https://example.com/backshift" },
+        { "label": "Source", "url": "https://github.com/example/backshift" }
+      ],
+      "commits": [
+        { "hash": "4e1b07c", "date": "2024-09-12", "message": "Sketch the week on one page", "image": "backshift-1.webp", "small": "backshift-1-small.webp", "alt": "Pen sketch on squared paper of a weekly rota, with a red arrow moving one shift to another person." },
+        { "hash": "b83d5f2", "date": "2024-12-03", "message": "Shifts can be dragged", "image": "backshift-2.webp", "small": "backshift-2-small.webp", "alt": "Plain working version of the rota as a table, with one shift being dragged between two people." },
+        { "hash": "0c96ae1", "date": "2025-04-01", "message": "Release 1.0", "image": "backshift-3.webp", "small": "backshift-3-small.webp", "alt": "Finished Backshift rota with coloured shifts for five staff, one open shift, and totals for hours and wages." }
+      ]
+    },
+    {
+      "id": "allot",
+      "name": "Allot",
+      "kind": "Phone app",
+      "year": "2025",
+      "color": "#00b56f",
+      "text": "A diary for my mum's allotment that other plot holders asked for. You draw your beds once, then it tells you what needs water.",
+      "stack": "React Native, SQLite, works offline",
+      "links": [
+        { "label": "See Allot", "url": "https://example.com/allot" }
+      ],
+      "commits": [
+        { "hash": "a17c3d9", "date": "2025-01-19", "message": "Wireframe three screens", "image": "allot-1.webp", "small": "allot-1-small.webp", "alt": "Grey wireframes of three phone screens: the plot, today's jobs and one bed." },
+        { "hash": "5f20be4", "date": "2025-03-08", "message": "Beds and reminders work", "image": "allot-2.webp", "small": "allot-2-small.webp", "alt": "Two phone screens with default system styling: a list of beds, and settings for bed 1." },
+        { "hash": "d9e4412", "date": "2025-06-14", "message": "Draw the plot from above", "image": "allot-3.webp", "small": "allot-3-small.webp", "alt": "Finished Allot app on three phones: today's jobs, an illustrated plan of the plot, and a runner bean page." }
+      ]
+    },
+    {
+      "id": "smallplot",
+      "name": "Smallplot",
+      "kind": "Open-source library",
+      "year": "2024",
+      "color": "#ff5226",
+      "text": "A JavaScript library that draws six kinds of chart as plain SVG. I wrote it because I only ever needed a line and some labels.",
+      "stack": "JavaScript, no dependencies, 4 KB",
+      "links": [
+        { "label": "Read the docs", "url": "https://example.com/smallplot" },
+        { "label": "Source", "url": "https://github.com/example/smallplot" }
+      ],
+      "commits": [
+        { "hash": "71aa0f6", "date": "2023-11-02", "message": "Draw one line", "image": "smallplot-1.webp", "small": "smallplot-1-small.webp", "alt": "Unstyled test page with a single black line chart and a label reading NaN." },
+        { "hash": "c2087eb", "date": "2024-02-21", "message": "Add five more charts", "image": "smallplot-2.webp", "small": "smallplot-2-small.webp", "alt": "Simple documentation page for version 0.4 showing six small charts in blue and grey." },
+        { "hash": "e65b1d3", "date": "2024-07-30", "message": "Release 1.0 with proper docs", "image": "smallplot-3.webp", "small": "smallplot-3-small.webp", "alt": "Finished Smallplot site with the heading Charts in 4 KB of SVG beside a large orange tide chart." }
+      ]
+    },
+    {
+      "id": "rialto",
+      "name": "Rialto",
+      "kind": "Website",
+      "year": "2023",
+      "color": "#ff7ac6",
+      "text": "The site for a volunteer-run cinema with one screen. Tonight's film fills the page, and the projectionist updates it from a spreadsheet.",
+      "stack": "Astro, Google Sheets, a lot of posters",
+      "links": [
+        { "label": "Visit the Rialto", "url": "https://example.com/rialto" }
+      ],
+      "commits": [
+        { "hash": "38f6c0a", "date": "2023-03-04", "message": "Three ideas, pick one", "image": "rialto-1.webp", "small": "rialto-1-small.webp", "alt": "Marker sketches of three cinema home pages, with the one led by tonight's film circled in pink." },
+        { "hash": "9bd1e57", "date": "2023-04-17", "message": "Real films, no design yet", "image": "rialto-2.webp", "small": "rialto-2-small.webp", "alt": "Plain list of tonight's films with grey boxes where the posters will go." },
+        { "hash": "f04ca28", "date": "2023-06-09", "message": "Give tonight the whole page", "image": "rialto-3.webp", "small": "rialto-3-small.webp", "alt": "Finished Rialto site: The Long Tide in huge type on pink, beside an illustrated sea and sunset." }
+      ]
+    }
+  ],
+  "about": {
+    "heading": ["Ten years", "in browsers"],
+    "text": "I have been building for the web since 2016, first at a newspaper, then at a ferry company, and on my own since 2022. I do my best work with one or two other people and a problem I can go and look at.",
+    "skillsHeading": "What I use",
+    "skills": [
+      {
+        "name": "Every day",
+        "items": "TypeScript, CSS, Svelte, React, SVG",
+        "color": "#3b3bff"
+      },
+      {
+        "name": "Often",
+        "items": "Node, Postgres, React Native, Figma",
+        "color": "#00b56f"
+      },
+      {
+        "name": "Learning",
+        "items": "Rust, slowly",
+        "color": "#ff5226"
+      }
+    ],
+    "earlierHeading": "Earlier work",
+    "earlier": [
+      { "year": "2022", "name": "Election results", "place": "Western Tribune", "text": "A map of every ward, redrawn as each count came in. It stayed up all night.", "image": "job-results.webp", "small": "job-results-small.webp", "alt": "Hands sorting folded ballot papers into banded bundles on a long table in a sports hall." },
+      { "year": "2021", "name": "Parcel tracking", "place": "Ferryline", "text": "One page that says where your parcel is and when to be at home.", "image": "job-parcel.webp", "small": "job-parcel-small.webp", "alt": "Brown parcels strapped to a metal trolley on the wet green deck of a ferry, with the coast behind." },
+      { "year": "2019", "name": "Design system", "place": "Ferryline", "text": "Forty components became eleven, and people started using them.", "image": "job-system.webp", "small": "job-system-small.webp", "alt": "Two hands arranging rounded paper shapes in navy, yellow, red and white on a wooden table." },
+      { "year": "2017", "name": "Rainfall maps", "place": "Western Tribune", "text": "My first map. Every rain gauge in the region, hour by hour.", "image": "job-rain.webp", "small": "job-rain-small.webp", "alt": "Copper and steel rain gauge dripping on a hillside, with rain crossing the valley below." }
+    ]
+  },
+  "contact": {
+    "email": "hello@bethanfarr.example",
+    "text": "I am free from March 2027 for contract work, two to four days a week. Tell me what you are making and I will reply within two days.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example", "icon": "github.svg" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/example", "icon": "linkedin.svg" }
+    ]
+  },
+  "footer": {
+    "heading": "Email me",
+    "hash": "2d7e9b0",
+    "date": "2026-12-18"
+  }
+}
