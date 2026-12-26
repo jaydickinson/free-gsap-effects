@@ -8,13 +8,20 @@ From [GSAP Vault](https://gsapvault.com), a library of 201 copy-paste GSAP anima
 
 ## New
 
-**[GitHub Pages Portfolio](./github-pages-portfolio-template)**: A three-page developer portfolio website, laid out as a git history. Each project is a coloured branch off one main line, and dragging along it shows the project from first sketch to finished version. Edit one JSON file and publish on GitHub Pages.
-
-[![GitHub Pages Portfolio in motion](./media/github-pages-portfolio-template.gif)](./github-pages-portfolio-template)
-
-**[Loading Screen Counter](./loading-screen-counter)**: A free GSAP preloader where the counter is the door: screen-filling numerals count real load progress, then the view flies through the hole in the last zero of 100 and onto your page.
-
-[![Loading Screen Counter in motion](./media/loading-screen-counter.gif)](./loading-screen-counter)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./github-pages-portfolio-template"><img src="./media/github-pages-portfolio-template.gif" alt="GitHub Pages Portfolio in motion" width="100%"></a><br>
+      <strong><a href="./github-pages-portfolio-template">GitHub Pages Portfolio</a></strong><br>
+      Free template. A three-page developer portfolio laid out as a git history.
+    </td>
+    <td width="50%" valign="top">
+      <a href="./loading-screen-counter"><img src="./media/loading-screen-counter.gif" alt="Loading Screen Counter in motion" width="100%"></a><br>
+      <strong><a href="./loading-screen-counter">Loading Screen Counter</a></strong><br>
+      Free effect. A preloader that counts to 100, then flies through the last zero.
+    </td>
+  </tr>
+</table>
 
 ## The Effects
 
