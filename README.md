@@ -1,6 +1,6 @@
 # Free GSAP Effects
 
-![Free GSAP effects in motion: parallax hero, scroll text highlight, 3D card flip and the link-in-bio template](./demo.gif)
+[![GitHub Pages Portfolio, a free template: the name Bethan Farr in huge black letters, with four projects leaving it as coloured ribbons](./media/github-pages-portfolio-template.jpg)](https://gsapvault.com/demos/github-pages-portfolio-template/index.html)
 
 Eleven free, production-ready GSAP animation effects, eleven animated UI components and nine complete website templates, all MIT licensed. Copy, paste, and ship. Everything is self-contained, framework-agnostic, accessible, and memory-safe.
 
@@ -17,6 +17,8 @@ From [GSAP Vault](https://gsapvault.com), a library of 201 copy-paste GSAP anima
 [![Loading Screen Counter in motion](./media/loading-screen-counter.gif)](./loading-screen-counter)
 
 ## The Effects
+
+![Free GSAP effects in motion: parallax hero, scroll text highlight, 3D card flip and the link-in-bio template](./demo.gif)
 
 | Effect | What it does | Live demo |
 |--------|--------------|-----------|
